@@ -75,6 +75,7 @@ sliders.forEach(colorRange);
 let soundOn=false,audio,voice,stopTimer,statusTimer,ringTime=-4000;
 function soundToggle(enabled){
  soundOn=enabled;
+ document.querySelector('.tune').hidden=!enabled;document.querySelector('.scroll').hidden=enabled;
  $('sound').setAttribute('aria-pressed',String(enabled));
  $('soundLabel').textContent=enabled?'Sound on':'Sound off';
  if(!enabled)stop();
@@ -89,9 +90,9 @@ function stop(){
    if(dims.vessel)drawVessel(0);
  }
  clearTimeout(stopTimer);
- for(const id of ['playNote','listen']){
+ for(const id of ['playNote','listen','octave']){
   $(id).classList.remove('playing');
-  $(id).querySelector('span').textContent=id==='playNote'?'Play a note':'Hear the tone';
+  $(id).querySelector('span').textContent=({playNote:'Play a note',listen:'Hear the tone',octave:'Hear the octave'})[id];
  }
 }
 function tone(freq,id,short=false){
@@ -102,16 +103,24 @@ function tone(freq,id,short=false){
   const t=audio.currentTime,duration=short ? .42 : 1.65;
   const osc=audio.createOscillator(),volume=audio.createGain();
   osc.type='sine';osc.frequency.value=freq;
-  volume.gain.setValueAtTime(.0001,t);
-  volume.gain.linearRampToValueAtTime(.109,t+.034);
-  volume.gain.exponentialRampToValueAtTime(.035,t+duration*.62);
-  volume.gain.exponentialRampToValueAtTime(.0001,t+duration);
+  // One note, or the two frequencies of an octave with a short silent gap.
+  const envelope=(start,end)=>{
+   volume.gain.setValueAtTime(.0001,start);
+   volume.gain.linearRampToValueAtTime(.109,start+.034);
+   volume.gain.exponentialRampToValueAtTime(.035,start+(end-start)*.62);
+   volume.gain.exponentialRampToValueAtTime(.0001,end);
+  };
+  if(id==='octave'){
+   envelope(t,t+.74);
+   osc.frequency.setValueAtTime(freq*2,t+.8);
+   envelope(t+.87,t+duration);
+  }else envelope(t,t+duration);
   osc.connect(volume);volume.connect(audio.destination);
   osc.start(t);osc.stop(t+duration+.05);
   voice={osc,volume,id};
   if(!short){
    $(id).classList.add('playing');
-   $(id).querySelector('span').textContent='Stop tone';
+   $(id).querySelector('span').textContent=id==='octave'?'440 → 880 Hz':'Stop tone';
   }
   stopTimer=setTimeout(stop,duration*1000);
   if(id==='playNote'){
@@ -143,6 +152,7 @@ $('sound').onclick=()=>{
  tone(labVisible?freq():+pitch.value,labVisible?'listen':'playNote',true)
 };
 $('playNote').onclick=()=>voice?.id==='playNote'?stop():tone(+pitch.value,'playNote');
+$('octave').onclick=()=>voice?.id==='octave'?stop():tone(440,'octave');
 $('listen').onclick=()=>voice?.id==='listen'?stop():tone(freq(),'listen');
 $('restart').onclick=()=>{
  stop();opening.value=2.5;capacity.value=250;
@@ -245,6 +255,31 @@ $('home').addEventListener('pointermove',e=>{
  if(motion.matches||e.pointerType==='touch')return;
  art.style.setProperty('--x',((e.clientX/innerWidth-.5)*19)+'px');
  art.style.setProperty('--y',((e.clientY/innerHeight-.5)*19)+'px');
+});
+// The controls change idealized illustrations, never a reported measurement.
+const elapsed=$('elapsed');
+function drawDrop(){
+ const t=Number(elapsed.value)/1000, g=9.81, k=8;
+ const free=.5*g*t*t;
+ const tube=g/k*(t+Math.expm1(-k*t)/k);
+ for(const [name,d] of [['free',free],['tube',tube]]){
+  const y=72+d*220;
+  $(name+'Magnet').setAttribute('y',y);
+  $(name+'Trail').setAttribute('d','M'+(name==='free'?118:324)+' 72V'+y);
+ }
+ $('elapsedVal').textContent=elapsed.value+' ms';
+ elapsed.setAttribute('aria-valuetext',elapsed.value+' milliseconds');
+ colorRange(elapsed);
+}
+elapsed.oninput=drawDrop;
+drawDrop();
+const studies=all('[data-study]');
+studies.forEach(button=>button.onclick=()=>{
+ const showCone=button.dataset.study==='cone';
+ studies.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ $('coneStudy').hidden=!showCone;
+ $('dropStudy').hidden=showCone;
+ if(showCone){fit('experiment');drawScale()}else drawDrop();
 });
 function drawScale(){
  const {c,w,h}=dims.experiment;
@@ -364,14 +399,20 @@ for(const el of sliders){
 }
 function resize(){
  ['sky','ribbon','experiment','vessel'].forEach(fit);
- sky();ribbon(0);drawScale();drawVessel(0);updateScroll()
+ sky();ribbon(0);if(!$('coneStudy').hidden)drawScale();drawVessel(0);updateScroll()
 }
-let visible=true,last=-100,labOn=false;
+let visible=true,last=-100,labOn=false,lastWave=-100,delay=44;
 new IntersectionObserver(entries=>{visible=entries[0].isIntersecting}).observe($('home'));
 new IntersectionObserver(e=>labOn=e[0].isIntersecting).observe($('vessel'));
 function tick(time){
  if(!motion.matches&&time-last>40){
-  if(visible)ribbon(time);
+  if(visible&&time-lastWave>delay){
+   // Ease off when drawing competes with scrolling on slower devices.
+   const start=performance.now();
+   ribbon(time);
+   delay=Math.min(400, Math.max(44,(performance.now()-start)*3));
+   lastWave=time;
+  }
   if(labOn&&voice?.id==='listen')drawVessel(time);
   last=time;
  }
@@ -382,3 +423,28 @@ addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(resize,100)}
 document.fonts.ready.then(resize);
 motion.addEventListener('change',resize);
 resize();requestAnimationFrame(tick);
+
+/* Readers pick a view. Nothing advances while they are reading. */
+const sides={
+ music:{headline:'I play bass.',text:'I want to study physics. My flute has a lot to do with that. So does a pinecone.',label:'Get to know me',anchor:'about'},
+ physics:{headline:'I study physics.',text:'Do thicker pinecone scales take longer to bend? I set my phone to time-lapse to find out.',label:'See my project',anchor:'research'},
+ friends:{headline:'I’ve got backup.',text:'Five friends, three photos and exactly zero agreement on what to do with our hands.',label:'Meet my friends',anchor:'life'}
+};
+const intro=document.querySelector('.intro');
+const views=all('[data-view]');
+const showSide=(key)=>{
+ const side=sides[key];
+ if(scrollY>8)window.scrollTo({top:0,behavior:motion.matches?"instant":"smooth"});
+ $('home').dataset.scene=key;
+ $('identity').textContent=side.headline;
+ $('myIntro').textContent=side.text;
+ $('meet').textContent=side.label;
+ $('meet').href='#'+side.anchor;
+ views.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===key)));
+ intro.classList.remove('arriving');
+ void intro.offsetWidth;
+ intro.classList.add('arriving');
+ $('sceneUpdate').textContent=side.headline+' '+side.text;
+}
+views.forEach(btn=>btn.onclick=()=>{if(btn.getAttribute('aria-pressed')!=='true')showSide(btn.dataset.view)});
+intro.classList.add('arriving');
