@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#060716">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<title>Wendy’s Wavelength · Physics &amp; Music</title>
-<meta name="description" content="I’m Wendy. I play bass and flute, and I want to study physics. Come meet my band and hear what I’ve been building.">
+<title>Wendy’s Wavelength · Physics + Music</title>
+<meta name="description" content="I’m Wendy. I run physics experiments, build prototypes, play bass and play volleyball. My resonator lets you hear the humidity change.">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="type/SpaceGrotesk_700Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="photos/bass.webp" as="image">
-<link rel="stylesheet" href="style.css?v=4ef7cba5">
-<script src="main.js?v=f782aad9" defer></script>
+<link rel="stylesheet" href="style.css?v=4ffdad54">
+<script src="main.js?v=a9a86c39" defer></script>
 </head>
 <body>
 <a href="#about" class="skip">Skip to my introduction</a>
@@ -46,9 +46,22 @@
 <canvas id="ribbon" aria-hidden="true"></canvas>
 <div class="wrap welcome">
 <div class="intro">
-<p class="tag heroTag">Wendy’s Wavelength</p>
-<h1>Hi, I’m Wendy.<br><span class="switchLine"><em id="identity">I play bass.</em></span></h1>
-<p class="lead" id="myIntro">I want to study physics. My flute has a lot to do with that. So does a pinecone.</p>
+<div class="topline">
+<p class="tag heroTag">Physics <span>+</span> Music</p>
+<div class="roleControls" role="group" aria-label="Wendy’s introduction" hidden>
+<button id="autoRoles" type="button" aria-label="Pause introductions" title="Pause introductions">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="pauseGlyph" d="M6 5h4v14H6zm8 0h4v14h-4z"/><path class="playGlyph" d="M6.5 4.7v14.6L19 12z"/></svg>
+</button>
+<div class="roleSteps">
+<button type="button" data-role-line="I run experiments." aria-label="Physics research" aria-pressed="true"></button>
+<button type="button" data-role-line="I build prototypes." aria-label="Building prototypes" aria-pressed="false"></button>
+<button type="button" data-role-line="I play bass." aria-label="Playing bass" aria-pressed="false"></button>
+<button type="button" data-role-line="I play volleyball." aria-label="Playing volleyball" aria-pressed="false"></button>
+</div>
+</div>
+</div>
+<h1>Hi, I’m Wendy.<br><span class="switchLine" aria-hidden="true"><em id="identity" data-size="long">I run experiments.</em></span><span class="screenReader">I run experiments, build prototypes, play bass and play volleyball.</span></h1>
+<p class="lead" id="myIntro">The resonator I built lets you hear the humidity change. A pinecone scale does the tuning.</p>
 <div class="actions">
 <a class="pill solid" id="meet" href="#about">Get to know me</a>
 <button class="pill outline" id="playNote"><svg aria-hidden="true"><use href="#play"/></svg><span>Play a note</span></button>
@@ -98,7 +111,7 @@
 <input type="range" id="pitch" min="220" max="660" step="1" value="440" aria-label="Tune the opening note in hertz">
 <output for="pitch" id="pitchVal">440 Hz</output>
 </div>
-<div class="scenePicker" role="group" aria-label="See another side of Wendy">
+<div class="scenePicker" role="group" aria-label="Choose a picture of Wendy’s world">
 <button data-view="music" aria-pressed="true"><span><img alt="" src="photos/bass.webp"></span>On stage</button>
 <button data-view="physics" aria-pressed="false"><span><img alt="" src="optic.webp"></span>In the lab</button>
 <button data-view="friends" aria-pressed="false"><span><img alt="" src="photos/stage2.webp"></span>With friends</button>

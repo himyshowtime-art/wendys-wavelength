@@ -424,27 +424,78 @@ document.fonts.ready.then(resize);
 motion.addEventListener('change',resize);
 resize();requestAnimationFrame(tick);
 
-/* Readers pick a view. Nothing advances while they are reading. */
-const sides={
- music:{headline:'I play bass.',text:'I want to study physics. My flute has a lot to do with that. So does a pinecone.',label:'Get to know me',anchor:'about'},
- physics:{headline:'I study physics.',text:'Do thicker pinecone scales take longer to bend? I set my phone to time-lapse to find out.',label:'See my project',anchor:'research'},
- friends:{headline:'I’ve got backup.',text:'Five friends, three photos and exactly zero agreement on what to do with our hands.',label:'Meet my friends',anchor:'life'}
-};
-const intro=document.querySelector('.intro');
-const views=all('[data-view]');
-const showSide=(key)=>{
- const side=sides[key];
- if(scrollY>8)window.scrollTo({top:0,behavior:motion.matches?"instant":"smooth"});
- $('home').dataset.scene=key;
- $('identity').textContent=side.headline;
- $('myIntro').textContent=side.text;
- $('meet').textContent=side.label;
- $('meet').href='#'+side.anchor;
- views.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===key)));
- intro.classList.remove('arriving');
- void intro.offsetWidth;
- intro.classList.add('arriving');
- $('sceneUpdate').textContent=side.headline+' '+side.text;
+/* Keep the project, portrait and links still while Wendy introduces herself. */
+const roles=all('[data-role-line]'), roleText=$('identity'), autoRoles=$('autoRoles');
+const roleControls=document.querySelector('.roleControls');
+let currentRole=0;
+let autoplay=!motion.matches;
+let roleTimer, heroVisible=false;
+const readingTime=[4800,3300,2900,3200];
+function scheduleRole(){
+ clearTimeout(roleTimer);
+ if(autoplay && heroVisible && !document.hidden && !gallery.open){
+  roleTimer=setTimeout(()=>displayRole((currentRole+1)%roles.length), readingTime[currentRole]);
+ }
 }
-views.forEach(btn=>btn.onclick=()=>{if(btn.getAttribute('aria-pressed')!=='true')showSide(btn.dataset.view)});
-intro.classList.add('arriving');
+function setAutoplay(enabled){
+ autoplay=enabled;
+ const title=enabled?'Pause introductions':'Play introductions';
+ autoRoles.setAttribute('aria-label',title);
+ autoRoles.title=title;
+ autoRoles.classList.toggle('paused',!enabled);
+ scheduleRole();
+}
+function displayRole(index,manual=false){
+ currentRole=index;
+ const heading=roles[index].dataset.roleLine;
+ roleText.textContent=heading;
+ roleText.dataset.size=heading.length>16?'long':heading.length>14?'medium':'short';
+ roles.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(index===i)));
+ if(!motion.matches && roleText.animate){
+  roleText.getAnimations().forEach(a=>a.cancel());
+  roleText.animate([
+   {opacity:.08,transform:'translateY(.19em)',filter:'blur(3px)'},
+   {opacity:1,transform:'translateY(0)',filter:'blur(0px)'}
+  ],{duration:490,easing:'cubic-bezier(.17,.8,.25,1)'});
+ }
+ if(manual)$('sceneUpdate').textContent=heading;
+ scheduleRole();
+}
+roles.forEach((btn,i)=>{
+ btn.title=btn.dataset.roleLine;
+ btn.onclick=()=>{setAutoplay(false);displayRole(i,true)};
+});
+autoRoles.onclick=()=>setAutoplay(!autoplay);
+roleControls.hidden=false;
+setAutoplay(autoplay);
+motion.addEventListener('change',()=>{if(motion.matches)setAutoplay(false)});
+document.addEventListener('visibilitychange',scheduleRole);
+gallery.addEventListener('close',scheduleRole);
+new IntersectionObserver(([entry])=>{
+ const inView=entry.isIntersecting && entry.intersectionRatio>=.6;
+ if(inView===heroVisible)return;
+ heroVisible=inView;
+ if(inView && autoplay && $('home').dataset.scene==='music' && currentRole!==0)displayRole(0);
+ else scheduleRole();
+},{threshold:[0,.6]}).observe(document.querySelector('.intro'));
+
+/* Photos are a separate manual control. Never move a reader or change a link on a timer. */
+const views=all('[data-view]');
+const sideInfo={
+ music:{headline:2,text:$('myIntro').textContent,label:'Get to know me',anchor:'about'},
+ physics:{headline:0,text:'Do thicker pinecone scales take longer to bend? I set my phone to time-lapse to find out.',label:'See my project',anchor:'research'},
+ friends:{headline:null,text:'Five friends, three photos and exactly zero agreement on what to do with our hands.',label:'Meet my friends',anchor:'life'}
+};
+function setPortrait(view){
+ const key=view.dataset.view;
+ const info=sideInfo[key];
+ $('home').dataset.scene=key;
+ $('myIntro').textContent=info.text;
+ $('meet').textContent=info.label;
+ $('meet').href='#'+info.anchor;
+ views.forEach(btn=>btn.setAttribute('aria-pressed',String(btn===view)));
+ if(autoplay && info.headline!=null)displayRole(info.headline);
+ $('sceneUpdate').textContent=view.textContent.trim()+'. '+info.text;
+ if(scrollY>8)window.scrollTo({top:0,behavior:motion.matches?'instant':'smooth'});
+}
+views.forEach(view=>view.onclick=()=>setPortrait(view));
