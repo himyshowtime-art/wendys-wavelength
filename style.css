@@ -518,3 +518,92 @@ dialog::backdrop{background:#08091794;backdrop-filter:blur(12px)}
  .intro .actions{margin-top:16px}
  .topline{margin-bottom:.3rem}
 }
+
+/* The studio opens from the same portrait carousel as the stage and lab. */
+#home[data-scene=studio] .studioDisk{opacity:1;visibility:visible;scale:1;transition-delay:.15s,.1s,0s,0s}
+.studioDisk{position:absolute;inset:12%;border:4px solid #cbc4fd;border-radius:50%;overflow:hidden;box-shadow:0 0 66px #3b72bf66,0 0 0 10px #d3e8ff18}
+.studioDisk img{width:100%;height:100%;object-fit:cover}
+@media(min-width:801px) and (max-width:1020px){
+ nav{gap:1.88vw}
+ nav a{font-size:.91rem}
+ .scenePicker{gap:1.6vw}
+ .topline .heroTag:before{display:none}
+ .topline .heroTag{gap:.55em;letter-spacing:.12em}
+ .roleControls{gap:2px}
+ .roleControls button{width:24px}
+ #pitch{width:96px}
+}
+@media(max-width:610px){
+ .scenePicker{width:100%;max-width:385px;justify-content:space-between;gap:3px}
+ .scenePicker button{flex-direction:column;gap:5px;min-width:19%;font-size:clamp(.746rem,3.34vw,.865rem)}
+ .scenePicker button span{height:34px;width:34px}
+}
+@media(max-width:445px){
+ .topline .heroTag{letter-spacing:.105em;font-size:.72rem;gap:.4em}
+ .topline{gap:.5rem}
+ .roleControls{gap:0}
+}
+@media(max-width:373px){
+ .topline .heroTag{font-size:.68rem;letter-spacing:.085em;gap:.36em}
+ .topline{gap:.3rem}
+ .roleControls button{width:22px}
+ #autoRoles{width:28px}
+}
+@media(max-width:337px){
+ .topline .heroTag{font-size:.65rem;gap:.25em}
+ .roleControls button{width:20px}
+}
+
+/* The first image reads as a full sculpture. The adjacent details open the same story. */
+#art{background:radial-gradient(ellipse at 18% 46%,#1c2542 0%,#11122a75 49%,transparent 72%),#090a19}
+#the-human-equation{position:absolute;inset:0 auto auto 0}
+.installation{display:grid;grid-template-columns:1.04fr 1fr;grid-template-areas:"wall head" "wall note";grid-template-rows:auto auto;align-items:center;column-gap:clamp(40px,5.35vw,88px)}
+.workHead{grid-area:head;align-self:end}
+.workHead .tag{gap:1rem;margin:0 0 18px}
+.workHead .tag span{font:400 .78rem/1.25 var(--mono);letter-spacing:.06em;color:#a7b4d8;border-left:1px solid #555875;padding-left:1rem}
+.workHead h2{font-size:clamp(2.35rem,4.13vw,4.1rem);outline:none}
+.workNote{grid-area:note;align-self:start;margin-top:1.4rem;max-width:51ch}
+.workNote p:first-child{color:#f2f0ff;font-size:1.09em;line-height:1.45}
+.workNote p+p{margin-top:.93em}
+.workWall{grid-area:wall;display:grid;grid-template-columns:1.11fr 1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);width:100%;aspect-ratio:1.015;gap:10px}
+.workWall .whole{grid-row:1/3}
+.workWall .photo{border-radius:14px}
+.workWall .photo svg{opacity:1;bottom:12px;right:12px;background-color:#080c20a3;width:34px;height:34px}
+.workWall .photo:hover svg{background:#151938}
+.workWall .whole img{object-position:center 44%}
+[data-work=equation] .workWall{grid-template-columns:1.36fr 1fr}
+[data-work=equation] .workWall .photo:nth-child(2) img{object-position:center 25%}
+[data-work=equation] .workWall .photo:last-child img{object-position:64% center}
+.workNote .process{margin-top:.95rem;color:#b6cdff;min-height:44px;padding:.41em 0}
+.workNote .process:hover{color:white}
+.workNote .process:hover svg{transform:scale(1.1)}
+.otherWork{margin-top:1.3em;display:flex;align-items:center;gap:1rem;padding-top:1.2em;border-top:1px solid var(--rule);font:700 clamp(1.15rem,1.48vw,1.43rem)/1.2 var(--display);letter-spacing:-.036em}
+.otherWork img{border-radius:8px;width:4.1em;height:2.95em;object-fit:cover}
+.otherWork small{display:block;font:400 .87rem/1.4 DM,Arial,sans-serif;color:var(--muted);letter-spacing:0;margin-bottom:.23em}
+.otherWork svg{width:1.3em;height:1.3em;margin-left:auto;color:var(--lilac);transition:transform .3s ease}
+.otherWork:hover{color:var(--ice)}
+.otherWork:hover svg{transform:translateX(4px)}
+[data-work=equation] .otherWork:hover svg{transform:translateX(-4px)}
+@media(min-width:801px) and (max-width:1080px){
+ .installation{column-gap:4vw}
+ .workWall{gap:7px;aspect-ratio:.915}
+ .workNote{font-size:1.01rem;margin-top:1.25rem}
+ .otherWork{margin-top:.9em;padding-top:.9em}
+}
+@media(max-width:800px){
+ .installation{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "wall" "note";row-gap:1.4rem;max-width:560px;margin:0 auto}
+ .workHead h2{font-size:clamp(2.15rem,9.6vw,3.45rem);line-height:1.08}
+ .workHead .tag{margin-bottom:14px;gap:.8em}
+ .workWall{gap:7px}
+ .workWall .photo{border-radius:11px}
+ .workWall .photo svg{height:30px;width:30px;bottom:8px;right:8px;padding:7px}
+ .workNote{margin:0;max-width:none}
+ .otherWork{margin-top:1em;padding-top:1em}
+ .vfoot{padding-top:13px}
+}
+@media(max-width:440px){
+ .otherWork{gap:.7em;font-size:1.08rem}
+ .otherWork img{width:3.45em;height:2.8em}
+ .otherWork small{font-size:.8rem}
+ .otherWork svg{flex-shrink:0;width:1.25em}
+}

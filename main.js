@@ -42,17 +42,64 @@ const photos=[
  ['seat','One more for the camera','Wendy making a peace sign in an auditorium.'],
  ['frame','A photo of a photo','A framed group picture on a wooden table.']
 ];
-let order=[0,6,7,1,2,3,4,5,8,9],index=0;
+const lifeOrder=[0,6,7,1,2,3,4,5,8,9];
+const lifeFrames=lifeOrder.map(id=>photos[id]);
+const studioFrames={
+ branches:[
+  ['branches','Eternal Branches, outside among the trees.','A tall sculpture of branches, ribbons, and blue and gold roots on pale gravel.'],
+  ['fibers','I laid out the colors in loose strands before pressing them together.','Hands laying out long tufts of blue and gold fiber.'],
+  ['cups','The cups held the alum solution. I used cotton, felt, plush, and mesh.','Several differently textured samples hanging in blue and green liquid.'],
+  ['crystals','The green patch at the top right reminds me of lichen. In the bottom row you can still see the mesh.','Six crystallized fabric samples, some dense and others still translucent.'],
+  ['brush','I wrapped the wood in cloth, then painted over it. You can see the weave under the blue.','A brush applying blue paint to coarse cloth over a branch.'],
+  ['roots','Down at the roots, I wanted the colors of weathered bronze.','Gold, turquoise, and green textures extend from the roots into white gravel.']
+ ],
+ equation:[
+  ['equation','The Human Equation, all three panels together.','Painted panels stand at different angles with paper and wires trailing onto the floor.'],
+  ['sketch','My layout on paper. Each panel gets a different version of the same figure.','A sketchbook drawing of three human outlines, annotated with material choices.'],
+  ['discs','Even after I bent the CDs, they still split the light into colors.','A group of flat and curled discs with bands of reflected color.'],
+  ['panels','Joining two panels at an angle so the figures can face each other.','Applying glue at the corner of two painted panels.'],
+  ['paper','I left one side of the face open. You can see a few wires slipping through.','A half-formed paper face beside an empty white profile.'],
+  ['wires','Follow the yellow wire to the hand on the right. Who’s in control?','A brain of folded CDs between two sculpted hands holding a web of wires.']
+ ]
+};
+let frames=lifeFrames,index=0;
 function showFrame(i){
- index=(i+order.length)%order.length;
- const [file,caption,alt]=photos[order[index]];
- pic.src='photos/'+file+'.webp';
+ index=(i+frames.length)%frames.length;
+ const [file,caption,alt]=frames[index];
+ pic.src=(frames===lifeFrames?'photos/':'art/')+file+'.webp';
  pic.alt=alt;
- $('counter').textContent=(index+1)+' / '+order.length;
+ $('counter').textContent=(index+1)+' / '+frames.length;
  $('caption').textContent=caption;
 }
+function openGallery(slides,start,label){
+ frames=slides;
+ gallery.setAttribute('aria-label',label);
+ showFrame(start);
+ gallery.showModal();
+}
 all('[data-photo]').forEach(btn=>btn.onclick=()=>{
- showFrame(order.indexOf(Number(btn.dataset.photo)));gallery.showModal();
+ openGallery(lifeFrames,lifeOrder.indexOf(Number(btn.dataset.photo)),'Photo gallery');
+});
+const installations=all('[data-work]');
+installations.forEach(work=>{
+ work.querySelectorAll('[data-frame]').forEach(btn=>btn.onclick=()=>{
+   openGallery(studioFrames[work.dataset.work],Number(btn.dataset.frame),work.querySelector('h2').textContent);
+ });
+});
+function chooseWork(focus){
+ const second=location.hash==='#the-human-equation';
+ installations.forEach(work=>{
+  work.hidden=(work.dataset.work==='equation')!==second;
+  if(focus && !work.hidden){
+   const title=work.querySelector('h2');
+   title.tabIndex=-1;
+   title.focus({preventScroll:true});
+  }
+ });
+}
+chooseWork(false);
+window.addEventListener('hashchange',()=>{
+ if(location.hash==='#art'||location.hash==='#the-human-equation')chooseWork(true);
 });
 $('prev').onclick=()=>showFrame(index-1);
 $('next').onclick=()=>showFrame(index+1);
@@ -430,7 +477,7 @@ const roleControls=document.querySelector('.roleControls');
 let currentRole=0;
 let autoplay=!motion.matches;
 let roleTimer, heroVisible=false;
-const readingTime=[4800,3300,2900,3200];
+const readingTime=[4800,3300,2900,3500,3200];
 function scheduleRole(){
  clearTimeout(roleTimer);
  if(autoplay && heroVisible && !document.hidden && !gallery.open){
@@ -484,7 +531,8 @@ const views=all('[data-view]');
 const sideInfo={
  music:{headline:2,text:$('myIntro').textContent,label:'Get to know me',anchor:'about'},
  physics:{headline:0,text:'Do thicker pinecone scales take longer to bend? I set my phone to time-lapse to find out.',label:'See my project',anchor:'research'},
- friends:{headline:null,text:'Five friends, three photos and exactly zero agreement on what to do with our hands.',label:'Meet my friends',anchor:'life'}
+ studio:{headline:3,text:'I wanted a tree that could keep growing after I put my tools down. I started with four fabrics and some alum.',label:'See my art',anchor:'art'},
+ friends:{headline:2,text:'Five friends, three photos and exactly zero agreement on what to do with our hands.',label:'Meet my friends',anchor:'life'}
 };
 function setPortrait(view){
  const key=view.dataset.view;
@@ -494,7 +542,7 @@ function setPortrait(view){
  $('meet').textContent=info.label;
  $('meet').href='#'+info.anchor;
  views.forEach(btn=>btn.setAttribute('aria-pressed',String(btn===view)));
- if(autoplay && info.headline!=null)displayRole(info.headline);
+ if(info.headline!=null){setAutoplay(false);displayRole(info.headline)}
  $('sceneUpdate').textContent=view.textContent.trim()+'. '+info.text;
  if(scrollY>8)window.scrollTo({top:0,behavior:motion.matches?'instant':'smooth'});
 }

@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#060716">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<title>Wendy’s Wavelength · Physics + Music</title>
-<meta name="description" content="I’m Wendy. I run physics experiments, build prototypes, play bass and play volleyball. My resonator lets you hear the humidity change.">
+<title>Wendy’s Wavelength · Physics + Music + Art</title>
+<meta name="description" content="I’m Wendy. I built a resonator tuned by a pinecone, play bass and flute, and grow crystals for my sculptures. Come see my lab, my band, and my studio.">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="type/SpaceGrotesk_700Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="photos/bass.webp" as="image">
-<link rel="stylesheet" href="style.css?v=4ffdad54">
-<script src="main.js?v=a9a86c39" defer></script>
+<link rel="stylesheet" href="style.css?v=bb71061f">
+<script src="main.js?v=9a33f51f" defer></script>
 </head>
 <body>
 <a href="#about" class="skip">Skip to my introduction</a>
@@ -32,6 +32,7 @@
 <a href="#about">About me</a>
 <a href="#research">Research</a>
 <a href="#sound-lab">Sound Lab</a>
+<a href="#art">Art</a>
 <a href="#life">Life</a>
 </nav>
 <div class="tools">
@@ -47,7 +48,7 @@
 <div class="wrap welcome">
 <div class="intro">
 <div class="topline">
-<p class="tag heroTag">Physics <span>+</span> Music</p>
+<p class="tag heroTag">Physics <span>+</span> Music <span>+</span> Art</p>
 <div class="roleControls" role="group" aria-label="Wendy’s introduction" hidden>
 <button id="autoRoles" type="button" aria-label="Pause introductions" title="Pause introductions">
 <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="pauseGlyph" d="M6 5h4v14H6zm8 0h4v14h-4z"/><path class="playGlyph" d="M6.5 4.7v14.6L19 12z"/></svg>
@@ -56,11 +57,12 @@
 <button type="button" data-role-line="I run experiments." aria-label="Physics research" aria-pressed="true"></button>
 <button type="button" data-role-line="I build prototypes." aria-label="Building prototypes" aria-pressed="false"></button>
 <button type="button" data-role-line="I play bass." aria-label="Playing bass" aria-pressed="false"></button>
+<button type="button" data-role-line="I make sculptures." aria-label="Making sculptures" aria-pressed="false"></button>
 <button type="button" data-role-line="I play volleyball." aria-label="Playing volleyball" aria-pressed="false"></button>
 </div>
 </div>
 </div>
-<h1>Hi, I’m Wendy.<br><span class="switchLine" aria-hidden="true"><em id="identity" data-size="long">I run experiments.</em></span><span class="screenReader">I run experiments, build prototypes, play bass and play volleyball.</span></h1>
+<h1>Hi, I’m Wendy.<br><span class="switchLine" aria-hidden="true"><em id="identity" data-size="long">I run experiments.</em></span><span class="screenReader">I run experiments, build prototypes, play bass, make sculptures, and play volleyball.</span></h1>
 <p class="lead" id="myIntro">The resonator I built lets you hear the humidity change. A pinecone scale does the tuning.</p>
 <div class="actions">
 <a class="pill solid" id="meet" href="#about">Get to know me</a>
@@ -95,6 +97,7 @@
 <image href="photos/bass.webp" width="473" height="710" preserveAspectRatio="none" clip-path="url(#stageCrop)"/>
 </g></svg>
 </div>
+<div class="studioDisk heroMedia"><img src="art/brush.webp" alt="" width="960" height="720"></div>
 <div class="friendDisk heroMedia"><img src="photos/stage2.webp" alt="" width="1440" height="1080"></div>
 <img class="optic heroMedia" width="1254" height="1254" fetchpriority="high" src="optic.webp" alt="">
 <svg class="orbit fore" viewBox="0 0 600 600">
@@ -114,6 +117,7 @@
 <div class="scenePicker" role="group" aria-label="Choose a picture of Wendy’s world">
 <button data-view="music" aria-pressed="true"><span><img alt="" src="photos/bass.webp"></span>On stage</button>
 <button data-view="physics" aria-pressed="false"><span><img alt="" src="optic.webp"></span>In the lab</button>
+<button data-view="studio" aria-pressed="false"><span><img alt="" src="art/brush.webp"></span>In the studio</button>
 <button data-view="friends" aria-pressed="false"><span><img alt="" src="photos/stage2.webp"></span>With friends</button>
 </div>
 <div class="screenReader" role="status" id="sceneUpdate"></div>
@@ -132,7 +136,7 @@
 <div class="hello">
 <p class="tag">About me</p>
 <h2>Two instruments.<br>One pose<span>.</span></h2>
-<p>To get a photo of me without a peace sign, you pretty much have to put a flute, a bass, or a volleyball in my hands.</p>
+<p>To get a photo of me without a peace sign, you pretty much have to put a flute, a bass, a paintbrush, or a volleyball in my hands.</p>
 <p>When I play flute in my school band, I listen for the person next to me to take a breath. On bass, I listen for the kick drum. I can switch instruments in the same room and hear a different band.</p>
 <p>My favorite physics problem fits in my flute case. I can jump an octave without moving a finger. I can show you in two seconds. To explain what the air is doing inside the flute, I’d need a pencil.</p>
 <div class="aboutLinks">
@@ -242,6 +246,55 @@
 <details class="how"><summary>How this simulation works</summary><p>The sliders control an ideal Helmholtz resonator, like a bottle you blow across. Air in the neck moves back and forth against air in the chamber. The tone here is synthesized from the model. It’s a way to explore the physics independently of my prototype measurements.</p>
 <p class="formula">f = c / (2π) × √(A / (V × L))</p>
 <p>A is the area of the opening and V is the chamber volume. The model holds the effective neck length L at 3 cm and the speed of sound c at 343 m/s. All quantities are converted to SI units.</p><a class="cite" href="https://newt.phys.unsw.edu.au/jw/Helmholtz.html" target="_blank" rel="noopener noreferrer">Helmholtz resonance · UNSW Music Acoustics</a></details>
+</div>
+</section>
+<section id="art" class="segment" aria-label="Installation art">
+<span id="the-human-equation" aria-hidden="true"></span>
+<div class="wrap">
+<div class="installation" data-work="branches" role="group" aria-labelledby="treeTitle">
+<div class="workHead">
+<p class="tag">Installation art <span>01 / 02</span></p>
+<h2 id="treeTitle">Eternal Branches<span>.</span></h2>
+</div>
+<div class="workWall">
+<button type="button" class="photo whole" data-frame="0"><img loading="lazy" src="art/branches.webp" alt="Eternal Branches outdoors, with ribbons hanging from bare branches and bright roots spreading across the gravel" width="830" height="1586"><svg aria-hidden="true"><use href="#enlarge"/></svg></button>
+<button type="button" class="photo" data-frame="2"><img loading="lazy" src="art/cups.webp" alt="Blue and green fiber samples soaking in cups of alum solution" width="960" height="602"><svg aria-hidden="true"><use href="#enlarge"/></svg></button>
+<button type="button" class="photo" data-frame="4"><img loading="lazy" src="art/brush.webp" alt="Painting blue over the gold and green fabric wrapped around the wood" width="960" height="720"><svg aria-hidden="true"><use href="#enlarge"/></svg></button>
+</div>
+<div class="workNote">
+<p>If the Bronze Sacred Tree of Sanxingdui sprouted a new branch today, what would grow on it?</p>
+<p>I grew alum crystals on cotton, felt, plush, and mesh. One patch came out looking like lichen on bark. I could choose where to tie the cloth, but I couldn’t tell the next crystal where to grow.</p>
+<p>I like thinking about traditions that way. By the time I pass one on, it’s already a little different from what I was given.</p>
+<button class="storyLink process" type="button" data-frame="1"><svg aria-hidden="true"><use href="#enlarge"/></svg>See how I made it</button>
+<a class="otherWork" href="#the-human-equation">
+<img loading="lazy" src="art/wires.webp" alt="" width="86" height="62">
+<span><small>Next installation</small>The Human Equation</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+</a>
+</div>
+</div>
+<div class="installation" data-work="equation" role="group" aria-labelledby="wireTitle">
+<div class="workHead">
+<p class="tag">Installation art <span>02 / 02</span></p>
+<h2 id="wireTitle">The Human Equation<span>.</span></h2>
+</div>
+<div class="workWall">
+<button type="button" class="photo whole" data-frame="0"><img loading="lazy" src="art/equation.webp" alt="The Human Equation, three freestanding painted panels arranged around a paper figure and loose wires" width="604" height="874"><svg aria-hidden="true"><use href="#enlarge"/></svg></button>
+<button type="button" class="photo" data-frame="4"><img loading="lazy" src="art/paper.webp" alt="A face made from crumpled brown paper with fine wires running across the surface" width="556" height="826"><svg aria-hidden="true"><use href="#enlarge"/></svg></button>
+<button type="button" class="photo" data-frame="5"><img loading="lazy" src="art/wires.webp" alt="Two hands tangled in the wires of a brain made of reflective discs" width="726" height="504"><svg aria-hidden="true"><use href="#enlarge"/></svg></button>
+</div>
+<div class="workNote">
+<p>If I always let an app pick the next song, when does its taste become mine?</p>
+<p>I bent CDs into the shape of a brain and ran colored wires through three painted panels. From a few steps back, the wires look a lot like veins.</p>
+<p>Look at the hand on the right. Is it pulling the wires, or is it caught in them?</p>
+<button class="storyLink process" type="button" data-frame="1"><svg aria-hidden="true"><use href="#enlarge"/></svg>See how I made it</button>
+<a class="otherWork" href="#art">
+<img loading="lazy" src="art/brush.webp" alt="" width="86" height="62">
+<span><small>First installation</small>Eternal Branches</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+</a>
+</div>
+</div>
 </div>
 </section>
 <section id="life" class="segment"><div class="wrap">
