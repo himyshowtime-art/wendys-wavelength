@@ -96,7 +96,7 @@
 <div class="stories">
 <article>
 <h3>Slow enough to need a time-lapse.</h3>
-<p>Slide the humidity up and the scales fold in. The slider gives you one luxury I didn’t have. You can watch the whole thing happen in a second.</p>
+<p>Slide the humidity up and the scales fold in. I wish the real thing worked that fast.</p>
 <p>Would a thicker scale take longer to bend? I collected similar-sized cones from the same spot, measured their scales with calipers and set my phone to time-lapse. Then I used Python to see how well a model of moisture diffusion could predict the timing.</p>
 <p>Two scales that looked equally thick bent at different speeds. I keep coming back to that pair. What else would I need to measure to tell them apart?</p>
 <details><summary>What makes the scales bend?</summary><p>Layers in the scale swell by different amounts as they absorb water. That bends the scale inward. As the cone dries, the scales open again. The illustration shows the direction of the motion and skips the wait.</p><a class="cite" href="https://www.nature.com/articles/37745" target="_blank" rel="noopener noreferrer">How pine cones open · Nature</a></details>
@@ -116,14 +116,14 @@
 <div class="lab">
 <div class="scope">
 <canvas id="vessel" role="img" aria-label="A resonator with an adjustable neck opening, air chamber and a waveform showing its frequency."></canvas>
-<div class="scopeTitle">Model frequency</div>
+<div id="modelLabel" class="scopeTitle" role="status">Model frequency</div>
 <div class="frequency"><output id="frequency" for="opening capacity">315</output> <span>Hz</span></div>
 </div>
 <div class="controls">
 <h3>Can you tune it by ear?</h3>
-<p>Listen to the starting tone, then widen the opening. Can you get the same note back by changing only the chamber volume?</p>
+<p>Play the first note. Double the opening to 5 cm², then adjust only the volume. Can you find the original pitch?</p>
 <div class="pair"><label for="opening">Opening area</label><output id="oa" for="opening">2.5 cm²</output></div>
-<input id="opening" type="range" min="0.5" max="6" step="0.1" value="2.5">
+<input id="opening" type="range" min="0.5" max="5" step="0.1" value="2.5">
 <div class="pair"><label for="capacity">Chamber volume</label><output id="ov" for="capacity">250 cm³</output></div>
 <input id="capacity" type="range" min="100" max="500" step="5" value="250">
 <div class="actions"><button id="listen" class="solid pill"><svg aria-hidden="true"><use href="#play"/></svg><span>Hear the tone</span></button><button id="restart" class="textBtn"><svg aria-hidden="true"><use href="#reset"/></svg>Reset</button></div>

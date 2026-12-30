@@ -126,6 +126,11 @@ function tone(freq,id,short=false){
 function freq(){return 343/tau*Math.sqrt((+opening.value*1e-4)/(+capacity.value*1e-6*.03))}
 function displayLab(){
  $('frequency').textContent=Math.round(freq());
+ const solved=+opening.value===5 && +capacity.value===500;
+ const label=$('modelLabel');
+ const title=solved?'Back in tune!':'Model frequency';
+ if(label.textContent!==title)label.textContent=title;
+ label.classList.toggle('solved',solved);
  $('oa').textContent=(+opening.value).toFixed(1)+' cm²';
  $('ov').textContent=capacity.value+' cm³';
  opening.setAttribute('aria-valuetext',opening.value+' square centimeters');
@@ -286,7 +291,7 @@ function drawVessel(t){
  c.strokeStyle='#818ee71c';c.lineWidth=.7;c.beginPath();
  for(let i=w/2%30;i<=w;i+=30){c.moveTo(i,0);c.lineTo(i,h)}
  for(let i=0;i<=h;i+=30){c.moveTo(0,i);c.lineTo(w,i)}c.stroke();
- const mid=h*.812;
+ const mid=h*.828;
  const col=c.createLinearGradient(0,0,w,0);
  col.addColorStop(0,'#6d8eff00');col.addColorStop(.24,'#bfa9ff');col.addColorStop(.72,'#76dbff');col.addColorStop(1,'#3fd5ff00');
  c.strokeStyle=col;
@@ -296,7 +301,7 @@ function drawVessel(t){
    for(let i=0;i<=w;i+=2){
      const a=i/w;
      const val=Math.sin(a*tau*hz*.013-j*.08-(on?t*.012:0));
-     const y=mid+val*(1-j*.045)*h*(on?.118:.075)*(.6+.4*Math.sin(a*Math.PI));
+     const y=mid+val*(1-j*.045)*h*(on ? .092 : .068)*(.6+.4*Math.sin(a*Math.PI));
      c.lineTo(i,y);
    }
    c.stroke()
